@@ -11,3 +11,12 @@ venv/
 data/nico_danmaku.sqlite3
 data/requests.log*
 mihomo/config.yaml
+
+# local secrets
+.env
+.env.*
+mihomo/config.yaml
+data/*.db
+data/*.sqlite
+data/cache/
+data/logs/

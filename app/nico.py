@@ -15,7 +15,9 @@ from .config import NICO_PROXY_URL
 SEARCH_API = "https://snapshot.search.nicovideo.jp/api/v2/snapshot/video/contents/search"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 nico-danmaku-api-local/0.1",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,text/plain,*/*;q=0.8",
+    "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
     "Referer": "https://www.nicovideo.jp/",
     "Origin": "https://www.nicovideo.jp",
     "X-Frontend-Id": "6",
@@ -536,24 +538,52 @@ def extract_nvcomment_from_text(text: str) -> Optional[Dict[str, Any]]:
 
 def get_nvcomment(session: requests.Session, nico_id: str) -> Dict[str, Any]:
     url = f"https://www.nicovideo.jp/watch/{nico_id}"
-    r = session.get(url, headers=HEADERS, timeout=30)
-    if r.status_code == 200:
-        nv = extract_nvcomment_from_text(r.text)
-        if nv:
-            return nv
+
+    # For watch page navigation, do NOT send Origin.
+    browser_headers = {k: v for k, v in HEADERS.items() if k.lower() != "origin"}
+    browser_headers.update({
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,text/plain,*/*;q=0.8",
+        "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+        "Connection": "close",
+    })
+
+    last_error = None
+
+    # 1) Try watch page with current and fresh proxied sessions.
+    for label, sess in (("current-proxy-session", session), ("fresh-proxy-session", make_session())):
+        try:
+            r = sess.get(url, headers=browser_headers, timeout=30, allow_redirects=False)
+            r.raise_for_status()
+            nv = extract_nvcomment_from_text(r.text)
+            if nv:
+                return nv
+            last_error = f"{label}: watch page ok but nvComment not found"
+        except requests.exceptions.RequestException as e:
+            last_error = f"{label}: {type(e).__name__}: {e}"
+
+    # 2) Fallback: Nico watch API.
     for api_name in ("v3_guest", "v3"):
         api_url = f"https://www.nicovideo.jp/api/watch/{api_name}/{nico_id}?actionTrackId={action_track_id()}&noSideEffect=true"
-        rr = session.get(api_url, headers=HEADERS, timeout=30)
-        if rr.status_code != 200:
-            continue
-        try:
-            data = rr.json()
-        except Exception:
-            continue
-        nv = recursive_find_nvcomment(data)
-        if nv:
-            return nv
-    raise NicoError(f"Cannot extract nvComment for {nico_id}")
+        for label, sess in (("current-proxy-session", session), ("fresh-proxy-session", make_session())):
+            try:
+                rr = sess.get(api_url, headers=browser_headers, timeout=30)
+                if rr.status_code != 200:
+                    last_error = f"{label}: {api_name} HTTP {rr.status_code}: {rr.text[:200]}"
+                    continue
+                try:
+                    data = rr.json()
+                except Exception as e:
+                    last_error = f"{label}: {api_name} json parse failed: {e}"
+                    continue
+                nv = recursive_find_nvcomment(data)
+                if nv:
+                    return nv
+                last_error = f"{label}: {api_name} ok but nvComment not found"
+            except requests.exceptions.RequestException as e:
+                last_error = f"{label}: {api_name}: {type(e).__name__}: {e}"
+
+    raise NicoError(f"Cannot extract nvComment for {nico_id}; last_error={last_error}")
 
 
 def fetch_comment_json(nico_id: str) -> Dict[str, Any]:
@@ -566,8 +596,20 @@ def fetch_comment_json(nico_id: str) -> Dict[str, Any]:
     if not params or not thread_key:
         raise NicoError("nvComment missing params/threadKey")
     payload = {"params": params, "threadKey": thread_key, "additionals": {}}
-    headers = {**HEADERS, "Content-Type": "text/plain;charset=UTF-8", "X-Client-Os-Type": "others"}
-    r = session.post(endpoint, headers=headers, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"), timeout=30)
+    headers = {
+        **HEADERS,
+        "Content-Type": "application/json",
+        "X-Client-Os-Type": "others",
+        "Connection": "close",
+    }
+    try:
+        r = session.post(endpoint, headers=headers, json=payload, timeout=30)
+    except (requests.exceptions.SSLError, requests.exceptions.ProxyError, requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout):
+        # public.nvcomment.nicovideo.jp often works without JP egress.
+        # If the JP proxy drops TLS or times out, retry once directly.
+        direct_session = requests.Session()
+        direct_session.trust_env = False
+        r = direct_session.post(endpoint, headers=headers, json=payload, timeout=30)
     if r.status_code != 200:
         raise NicoError(f"Comment API failed: HTTP {r.status_code}: {r.text[:500]}")
     return r.json()
