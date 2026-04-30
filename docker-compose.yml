@@ -1,0 +1,17 @@
+services:
+  nico-danmaku-api:
+    build: .
+    container_name: nico-danmaku-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "9321:9321"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9321/health', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

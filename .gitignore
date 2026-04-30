@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.sqlite3
+*.log
+*.log.1
+.DS_Store
+.venv/
+venv/
+data/nico_danmaku.sqlite3
+data/requests.log*
+mihomo/config.yaml

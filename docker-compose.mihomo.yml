@@ -1,0 +1,13 @@
+services:
+  nico-danmaku-api:
+    depends_on:
+      - mihomo
+
+  mihomo:
+    image: metacubex/mihomo:latest
+    container_name: nico-mihomo
+    restart: unless-stopped
+    volumes:
+      - ./mihomo/config.yaml:/root/.config/mihomo/config.yaml:ro
+    ports:
+      - "127.0.0.1:7890:7890"

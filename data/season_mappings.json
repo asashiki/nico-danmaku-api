@@ -1,0 +1,335 @@
+{
+  "works": [
+    {
+      "titleJp": "葬送のフリーレン",
+      "aliases": [
+        "葬送的芙莉莲",
+        "葬送のフリーレン",
+        "Sousou no Frieren",
+        "Frieren"
+      ],
+      "seasons": {
+        "2": {
+          "titleJp": "葬送のフリーレン 第2期",
+          "titleCn": "葬送的芙莉莲 第二季",
+          "aliases": [
+            "葬送的芙莉莲 第二季",
+            "葬送のフリーレン 第2期",
+            "葬送のフリーレン 2期"
+          ],
+          "absoluteOffset": 28
+        }
+      }
+    },
+    {
+      "titleJp": "呪術廻戦",
+      "aliases": [
+        "咒术回战",
+        "咒術回戰",
+        "呪術廻戦",
+        "Jujutsu Kaisen"
+      ],
+      "seasons": {
+        "2": {
+          "titleJp": "呪術廻戦 懐玉・玉折／渋谷事変（第2期）",
+          "titleCn": "咒术回战 第二季",
+          "aliases": [
+            "咒术回战 第二季",
+            "懐玉・玉折",
+            "渋谷事変",
+            "第2期"
+          ],
+          "absoluteOffset": 24
+        },
+        "3": {
+          "titleJp": "呪術廻戦 死滅回游 前編（第3期）",
+          "titleCn": "咒术回战 死灭回游",
+          "aliases": [
+            "咒术回战 死灭回游",
+            "咒术回战 第三季",
+            "死灭回游",
+            "死滅回游",
+            "第3期"
+          ],
+          "absoluteOffset": 50
+        }
+      }
+    },
+    {
+      "titleJp": "ぷにるはかわいいスライム",
+      "aliases": [
+        "ぷにるはかわいいスライム",
+        "可爱史莱姆噗尼露",
+        "噗妮露是可爱史莱姆",
+        "史莱姆"
+      ],
+      "seasons": {
+        "2": {
+          "titleJp": "ぷにるはかわいいスライム 第2期",
+          "titleCn": "噗妮露是可爱史莱姆 第二季",
+          "aliases": [
+            "ぷにるはかわいいスライム 第2期",
+            "ぷにる 2期",
+            "第二季"
+          ],
+          "episodeMapping": {
+            "1": 13,
+            "2": 14
+          },
+          "absoluteOffset": 12
+        }
+      }
+    },
+    {
+      "titleJp": "メダリスト",
+      "aliases": [
+        "金牌得主",
+        "メダリスト",
+        "Medalist"
+      ],
+      "seasons": {
+        "2": {
+          "titleJp": "メダリスト 第2期",
+          "titleCn": "金牌得主 第二季",
+          "aliases": [
+            "金牌得主 第二季",
+            "メダリスト 第2期",
+            "メダリスト 2期"
+          ],
+          "absoluteOffset": 13
+        }
+      }
+    },
+    {
+      "titleJp": "ぐらんぶる",
+      "aliases": [
+        "碧蓝之海",
+        "ぐらんぶる",
+        "Grand Blue"
+      ],
+      "seasons": {
+        "2": {
+          "titleJp": "ぐらんぶる Season 2",
+          "titleCn": "碧蓝之海 第二季",
+          "aliases": [
+            "碧蓝之海 S2",
+            "碧蓝之海 第二季",
+            "ぐらんぶる Season 2",
+            "Grand Blue Season 2"
+          ]
+        }
+      }
+    },
+    {
+      "titleJp": "ダンジョンに出会いを求めるのは間違っているだろうか",
+      "aliases": [
+        "在地下城寻求邂逅是否搞错了什么",
+        "地下城邂逅",
+        "ダンまち",
+        "DanMachi"
+      ],
+      "seasons": {
+        "2": {
+          "titleJp": "ダンジョンに出会いを求めるのは間違っているだろうかⅡ",
+          "titleCn": "地下城邂逅 第二季",
+          "aliases": [
+            "S2",
+            "第2期",
+            "Ⅱ"
+          ]
+        },
+        "3": {
+          "titleJp": "ダンジョンに出会いを求めるのは間違っているだろうかⅢ",
+          "titleCn": "地下城邂逅 第三季",
+          "aliases": [
+            "S3",
+            "第3期",
+            "Ⅲ"
+          ]
+        },
+        "4": {
+          "titleJp": "ダンジョンに出会いを求めるのは間違っているだろうかⅣ　新章　迷宮篇",
+          "titleCn": "地下城邂逅 第四季",
+          "aliases": [
+            "S4",
+            "第4期",
+            "Ⅳ",
+            "迷宮篇"
+          ]
+        },
+        "5": {
+          "titleJp": "ダンジョンに出会いを求めるのは間違っているだろうかⅤ　豊穣の女神篇",
+          "titleCn": "地下城邂逅 第五季",
+          "aliases": [
+            "S5",
+            "第5期",
+            "Ⅴ",
+            "豊穣の女神篇"
+          ]
+        }
+      }
+    },
+    {
+      "titleJp": "Dr.STONE",
+      "aliases": [
+        "石纪元",
+        "Dr.STONE",
+        "ドクターストーン"
+      ],
+      "seasons": {
+        "2": {
+          "titleJp": "Dr.STONE STONE WARS",
+          "titleCn": "石纪元 第二季",
+          "aliases": [
+            "STONE WARS",
+            "S2",
+            "第2期"
+          ]
+        },
+        "3": {
+          "titleJp": "Dr.STONE NEW WORLD",
+          "titleCn": "石纪元 第三季",
+          "aliases": [
+            "NEW WORLD",
+            "S3",
+            "第3期"
+          ]
+        },
+        "4": {
+          "titleJp": "Dr.STONE SCIENCE FUTURE",
+          "titleCn": "石纪元 第四季",
+          "aliases": [
+            "SCIENCE FUTURE",
+            "S4",
+            "第4期"
+          ]
+        }
+      }
+    },
+    {
+      "titleJp": "ウマ娘 プリティーダービー",
+      "aliases": [
+        "赛马娘",
+        "ウマ娘 プリティーダービー",
+        "Uma Musume"
+      ],
+      "seasons": {
+        "2": {
+          "titleJp": "ウマ娘 プリティーダービー Season 2",
+          "titleCn": "赛马娘 第二季",
+          "aliases": [
+            "赛马娘 S2",
+            "赛马娘 第二季",
+            "Season 2"
+          ]
+        },
+        "3": {
+          "titleJp": "ウマ娘 プリティーダービー Season 3",
+          "titleCn": "赛马娘 第三季",
+          "aliases": [
+            "赛马娘 S3",
+            "赛马娘 第三季",
+            "Season 3"
+          ]
+        }
+      }
+    },
+    {
+      "titleJp": "SPY×FAMILY",
+      "aliases": [
+        "间谍过家家",
+        "SPY×FAMILY",
+        "Spy Family"
+      ],
+      "seasons": {
+        "2": {
+          "titleJp": "SPY×FAMILY Season 2",
+          "titleCn": "间谍过家家 第二季",
+          "aliases": [
+            "Season 2"
+          ],
+          "episodeMapping": {
+            "1": 26
+          }
+        },
+        "3": {
+          "titleJp": "SPY×FAMILY Season 3",
+          "titleCn": "间谍过家家 第三季",
+          "aliases": [
+            "Season 3"
+          ],
+          "episodeMapping": {
+            "1": 38,
+            "2": 39,
+            "3": 40
+          }
+        }
+      }
+    },
+    {
+      "titleJp": "ようこそ実力至上主義の教室へ",
+      "aliases": [
+        "实力至上主义教室",
+        "欢迎来到实力至上主义教室",
+        "ようこそ実力至上主義の教室へ"
+      ],
+      "seasons": {
+        "3": {
+          "titleJp": "ようこそ実力至上主義の教室へ 3rd Season",
+          "titleCn": "实力主义教师 第三季",
+          "aliases": [
+            "第三季",
+            "3rd Season",
+            "Season 3"
+          ]
+        },
+        "4": {
+          "titleJp": "ようこそ実力至上主義の教室へ 4th Season",
+          "titleCn": "实力主义教师 第四季",
+          "aliases": [
+            "第四季",
+            "4th Season",
+            "Season 4"
+          ]
+        }
+      }
+    },
+    {
+      "titleJp": "みなみけ",
+      "aliases": [
+        "南家三姐妹",
+        "みなみけ"
+      ],
+      "seasons": {
+        "4": {
+          "titleJp": "みなみけ ただいま",
+          "titleCn": "南家三姐妹 我回来了",
+          "aliases": [
+            "我回来了",
+            "ただいま",
+            "第四季"
+          ]
+        }
+      }
+    },
+    {
+      "titleJp": "3年Z組銀八先生",
+      "aliases": [
+        "Gintama - Mr. Ginpachi's Zany Class",
+        "銀八先生",
+        "银八老师",
+        "Ginpachi Sensei"
+      ],
+      "seasons": {
+        "1": {
+          "titleJp": "3年Z組銀八先生",
+          "titleCn": "银魂 3年Z组银八先生",
+          "aliases": [
+            "Mr. Ginpachi's Zany Class",
+            "銀八先生"
+          ]
+        }
+      }
+    }
+  ]
+}
