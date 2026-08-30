@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+  <title id="title">Nico Danmaku API 工作流程</title>
+  <desc id="desc">从播放器文件名识别动画作品与集数，搜索 NicoNico 正片，抓取评论并转换成播放器可用的弹幕。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffafc"/><stop offset="1" stop-color="#f1f3fb"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e85d97"/><stop offset="1" stop-color="#7167c9"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#302a38" flood-opacity=".12"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#918998"/></marker>
+  </defs>
+  <rect width="1200" height="330" rx="26" fill="url(#bg)"/>
+  <text x="600" y="58" text-anchor="middle" font-family="Inter,Segoe UI,'PingFang SC',sans-serif" font-size="25" font-weight="700" fill="#302a38">从片名到日语弹幕，播放器只需要一个 API 地址</text>
+  <g font-family="Inter,Segoe UI,'PingFang SC',sans-serif" filter="url(#shadow)">
+    <rect x="52" y="111" width="230" height="116" rx="20" fill="#fff" stroke="#e4dee5"/>
+    <text x="82" y="148" font-size="13" font-weight="700" fill="#9b4f72">01 · 播放器</text>
+    <text x="82" y="180" font-size="18" font-weight="700" fill="#302a38">文件名 / 搜索标题</text>
+    <text x="82" y="204" font-size="13" fill="#746d7b">不依赖文件 Hash</text>
+    <rect x="352" y="111" width="230" height="116" rx="20" fill="url(#accent)"/>
+    <text x="382" y="148" font-size="13" font-weight="700" fill="#fff">02 · 标题理解</text>
+    <text x="382" y="180" font-size="18" font-weight="700" fill="#fff">作品 · 季 · 集数</text>
+    <text x="382" y="204" font-size="13" fill="#f8f3ff">MiniMax 归一化与选择</text>
+    <rect x="652" y="111" width="230" height="116" rx="20" fill="#fff" stroke="#e4dee5"/>
+    <text x="682" y="148" font-size="13" font-weight="700" fill="#6e63b6">03 · NicoNico</text>
+    <text x="682" y="180" font-size="18" font-weight="700" fill="#302a38">匹配正片并抓评论</text>
+    <text x="682" y="204" font-size="13" fill="#746d7b">Snapshot + nvcomment</text>
+    <rect x="952" y="111" width="196" height="116" rx="20" fill="#fff" stroke="#e4dee5"/>
+    <text x="982" y="148" font-size="13" font-weight="700" fill="#9b4f72">04 · 返回</text>
+    <text x="982" y="180" font-size="18" font-weight="700" fill="#302a38">日语弹幕</text>
+    <text x="982" y="204" font-size="13" fill="#746d7b">Dandanplay / XML</text>
+  </g>
+  <path d="M292 169 H336" stroke="#918998" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M592 169 H636" stroke="#918998" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M892 169 H936" stroke="#918998" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="600" y="281" text-anchor="middle" font-family="Inter,Segoe UI,'PingFang SC',sans-serif" font-size="14" font-weight="600" fill="#5a5261">自托管 · 支持弹弹play API 基础地址的播放器可直接接入</text>
+</svg>
