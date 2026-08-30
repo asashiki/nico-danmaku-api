@@ -1,6 +1,8 @@
 # Nico Danmaku API
 
-自托管的 NicoNico 日语弹幕代理服务。播放器只要支持填写“弹弹play API 基础地址”，就可以把 API 指向本服务，加载 NicoNico 日语评论/弹幕。
+**让支持“弹弹play API 地址”的播放器，直接加载 NicoNico 日语弹幕。**
+
+自己部署一个地址并填进播放器即可；服务会根据片名识别作品与集数，不依赖不同片源并不稳定的文件 Hash。
 
 当前版本：`v0.16.0-minimax-resolver`
 
@@ -8,14 +10,7 @@
 
 v0.16 不再把弹弹play开放平台作为主依赖。默认主线变成：
 
-```text
-播放器 fileName / 搜索标题
-  -> MiniMax 归一化日文标题、季数、集数、总集数候选
-  -> NicoNico Snapshot 搜索
-  -> MiniMax 从候选中选择最可能的官方正片
-  -> 抓取 nvcomment
-  -> 返回 Dandanplay JSON 或 Bilibili XML
-```
+![从播放器片名识别作品与集数，匹配 NicoNico 正片并返回日语弹幕](.github/assets/how-it-works.svg)
 
 这样不同 Emby/不同片源的 hash 不一致也没关系。缓存键主要围绕“标准化后的作品/季/集”和 NicoNico ID，而不是 fileHash。
 
